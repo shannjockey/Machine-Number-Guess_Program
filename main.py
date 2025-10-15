@@ -1,34 +1,20 @@
 '''
 Title: Number Machine Guess
 Author: Shannon B. (Preferably known as Shann.)
-'''
-import random
-import os
-import sys
-import time
-largestnumber = 0
-if sys.platform == "linux" or sys.platform == "posix":
-    clearorcls = "clear"
+'''import random
+
+# Pick a random number between 1 and 10
+secretnum = random.randint(1, 10)
+
+print("I'm thinking of a number between 1 and 10.")
+
+# Ask the player to guess
+guess = int(input("Take a guess: "))
+
+# Check if the guess is right
+if guess == secretnum:
+    print("Hooray!\n You got it!\n\n The correct number was {secretnum} again.")
 else:
-    clearorcls = "cls"
-def clear_screen():
-    os.system(clearorcls)
-print("Type any number and through the magic of machine learning this program will tell you what your number is")
-previousnumbers = []
-number = int(input("What's the number: "))
-guessnumber = random.randint(0,largestnumber)
-previousnumbers.append(guessnumber)
-while number != guessnumber:
-    clear_screen()
-    print(guessnumber)
-    if number != guessnumber:
-        guessnumber *= -1
-        previousnumbers.append(guessnumber)
-    clear_screen()
-    print(guessnumber)
-    largestnumber += 1
-    guessnumber = random.randint(0,largestnumber)
-    if guessnumber in previousnumbers == True or (guessnumber * -1) in previousnumbers == True:
-        guessnumber = random.randint(0,largestnumber)
-else:
-    print("Your number is",guessnumber)
+    print(f"So close!\nThe number was {secretnum}.")
+
+#-- BY SHANN
